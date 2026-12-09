@@ -12,7 +12,7 @@ from flask import Flask, render_template, request, jsonify, send_file
 
 print("Starting CricGrid server...")
 
-app = Flask(__name__, template_folder="Templates", static_folder="static")
+app = Flask(__name__, template_folder="templates", static_folder="static")
 
 UPLOAD_DIR = os.path.join("static", "uploads")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
