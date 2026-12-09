@@ -12,9 +12,9 @@ from flask import Flask, render_template, request, jsonify, send_file
 
 print("Starting CricGrid server...")
 
-app = Flask(__name__, template_folder="Templates", static_folder="Static")
+app = Flask(__name__, template_folder="Templates", static_folder="static")
 
-UPLOAD_DIR = os.path.join("Static", "uploads")
+UPLOAD_DIR = os.path.join("static", "uploads")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 API_KEY = "b8223b60-c30c-4801-8261-13ee22f1f31c"
@@ -125,7 +125,7 @@ def api_upload_icon():
     clean_name = os.path.basename(file.filename)
     path = os.path.join(UPLOAD_DIR, clean_name)
     file.save(path)
-    return jsonify({"url": f"/Static/uploads/{clean_name}"})
+    return jsonify({"url": f"/static/uploads/{clean_name}"})
 
 
 @app.route("/api/player-graph", methods=["POST"])
