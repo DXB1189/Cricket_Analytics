@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cric_Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/Static/Dark_Theme.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>LIVE MATCH</h1>
+      <p id="matchMeta">Pick a match to auto-load squads &amp; format</p>
+    </div>
+    <div class="controls">
+      <select id="matchSelect"><option value="">Choose match...</option></select>
+      <button id="refreshLiveBtn" class="btn" type="button">Refresh Live</button>
+      <span id="xiCounter" class="counter">0 / 11</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="panel">
+      <h2>Live Match Feed</h2>
+      <div id="liveScoreBox" class="live-box">No match selected yet.</div>
+    </section>
+
+    <section class="panel">
+      <h2>Add Player (Famous Teams, API Teams, or Custom Team)</h2>
+      <form id="addPlayerForm" class="row">
+        <input id="pName" type="text" placeholder="Player name (e.g. Virat Kohli)" required>
+        <select id="pTeamSelect">
+          <optgroup label="Famous International">
+            <option value="IND">India (IND)</option>
+            <option value="AUS">Australia (AUS)</option>
+            <option value="ENG">England (ENG)</option>
+            <option value="SA">South Africa (SA)</option>
+            <option value="NZ">New Zealand (NZ)</option>
+            <option value="PAK">Pakistan (PAK)</option>
+          </optgroup>
+          <optgroup label="Famous T20 Franchises">
+            <option value="RCB">RCB</option>
+            <option value="CSK">CSK</option>
+            <option value="MI">MI</option>
+            <option value="KKR">KKR</option>
+            <option value="SRH">SRH</option>
+            <option value="RR">RR</option>
+          </optgroup>
+          <optgroup id="apiTeamsGroup" label="From Selected Match API"></optgroup>
+          <option value="CUSTOM">+ Type Custom Team...</option>
+        </select>
+        <input id="pCustomTeam" type="text" placeholder="Type team name" hidden>
+        <select id="pRole">
+          <option value="Batter">Batter</option>
+          <option value="Bowler">Bowler</option>
+          <option value="All-Rounder">All-Rounder</option>
+          <option value="Wicketkeeper">Wicketkeeper</option>
+        </select>
+        <label class="btn">Icon <input id="pIcon" type="file" accept="image/*" hidden></label>
+        <button class="btn accent" type="submit">Lookup &amp; Add</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="head-row">
+        <h2>Squad Pool (Click player to pick/remove &amp; view player graph)</h2>
+        <small>Vansh Mera beta bahut chehek raha hain aaj kal😉</small>
+      </div>
+      <div id="squadGrid" class="grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="head-row">
+        <h2>Selected Player Graph</h2>
+        <small id="singlePlayerTitle">Click any player card</small>
+      </div>
+      <div id="singleChartOut"></div>
+    </section>
+
+    <section class="panel">
+      <div class="head-row">
+        <h2>Full Playing XI Graph &amp; Excel</h2>
+        <div class="row">
+          <select id="metricSelect">
+            <option value="runs">Runs Graph</option>
+            <option value="wickets">Wickets Graph</option>
+          </select>
+          <button id="runBtn" class="btn accent" type="button">Save XLSX &amp; Plot</button>
+          <a class="btn" href="/api/download">Download XLSX</a>
+        </div>
+      </div>
+      <p id="statusLine"></p>
+      <div class="stats-strip">
+        <div>Total Runs: <strong id="totalRuns">0</strong></div>
+        <div>Total Wickets: <strong id="totalWickets">0</strong></div>
+      </div>
+      <div id="chartOut"></div>
+    </section>
+    <section class="panel" id="extraGraphPanel">
+      <div class="head-row">
+        <h2>All Graph Types (Distinct Wickets Style + Multi-Chart)</h2>
+        <div class="row">
+          <select id="extraMetricSelect">
+            <option value="wickets">Wickets (Distinct Style)</option>
+            <option value="runs">Runs</option>
+          </select>
+          <select id="extraTypeSelect">
+            <option value="bar">Bar Graph</option>
+            <option value="barh">Horizontal Bar</option>
+            <option value="line">Line Graph</option>
+            <option value="scatter">Scatter (Runs vs Wickets)</option>
+            <option value="box">Box Plot (By Role)</option>
+            <option value="pie">Pie Chart</option>
+          </select>
+          <button id="extraPlotBtn" class="btn accent" type="button">Draw Selected Graph</button>
+        </div>
+      </div>
+      <div id="extraChartOut"></div>
+    </section>
+  </main>
+
+  <dialog id="statModal" class="modal">
+    <form id="statModalForm" method="dialog" class="modal-card">
+      <h3 id="modalTitle">Player Stats</h3>
+      <div id="modalApiInfo" class="live-box"></div>
+      <p id="modalHint" class="hint"></p>
+      <div class="modal-fields">
+        <label>Runs <input id="mRuns" type="number" min="0" value="0" required></label>
+        <label>Wickets <input id="mWkts" type="number" min="0" value="0" required></label>
+      </div>
+      <div class="row end">
+        <button id="modalCancel" class="btn" type="button">Cancel</button>
+        <button class="btn accent" type="submit">Save &amp; Apply</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/Static/script.js"></script>
+</body>
+</html>
